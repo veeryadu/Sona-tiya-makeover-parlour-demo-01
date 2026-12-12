@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sona Tiya | Luxury Makeover Parlour</title>
+<meta name="theme-color" content="#100711">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#100711;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+:root{--pink:#ff80b5;--gold:#e8c58b}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#100711ed;position:sticky;top:0;z-index:100;border-bottom:1px solid #ffffff18}
+.logo{font: bold 23px Georgia;color:var(--gold);letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:13px}
+nav a:hover{color:var(--pink)}
+.hero{min-height:690px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:60px 8%;gap:35px;background:radial-gradient(ellipse at 75% 50%,#52223f,#100711 65%)}
+.tag{letter-spacing:4px;color:var(--gold);font-size:12px}
+.hero h1{font:clamp(45px,6vw,78px) Georgia;line-height:1.12;margin:24px 0}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{color:#d5c6d2;line-height:1.9;max-width:470px}
+.btn{display:inline-block;padding:15px 27px;border-radius:40px;background:linear-gradient(120deg,#ff80b5,#a94376);color:white;text-decoration:none;margin-top:27px;box-shadow:0 8px 30px #ff80b544;transition:.3s}
+.btn:hover{transform:translateY(-5px)}
+/* 3D SLIDER */
+.slider{height:510px;position:relative;perspective:1200px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slide{position:absolute;width:65%;height:390px;border-radius:22px;overflow:hidden;border:2px solid #e8c58b88;box-shadow:0 25px 65px #000b;transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide.center{transform:translateX(0) scale(1) rotateY(0);z-index:5;opacity:1}
+.slide.left{transform:translateX(-75%) scale(.72) rotateY(28deg);z-index:3;opacity:.65}
+.slide.right{transform:translateX(75%) scale(.72) rotateY(-28deg);z-index:3;opacity:.65}
+.slide.hidden{transform:translateX(130%) scale(.5) rotateY(-50deg);opacity:0;z-index:1}
+.slider-label{position:absolute;bottom:25px;z-index:8;background:#100711bb;padding:12px 24px;border:1px solid #e8c58b66;border-radius:30px;color:var(--gold);letter-spacing:3px;font-size:12px}
+.arrows{position:absolute;z-index:10;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 2px}
+.arrows button{width:43px;height:43px;border-radius:50%;background:#281321;color:white;border:1px solid var(--gold);font-size:22px;cursor:pointer}
+section{padding:90px 8%}
+.heading{text-align:center;margin-bottom:48px}
+.heading small{letter-spacing:4px;color:var(--gold)}
+.heading h2{font:44px Georgia;margin-top:13px}
+.heading span{color:var(--pink)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{padding:32px;background:linear-gradient(145deg,#321a2d,#17101b);border:1px solid #ffffff17;border-radius:18px;transition:.5s;transform-style:preserve-3d}
+.service:hover{transform:translateY(-12px) rotateX(5deg) rotateY(-5deg);border-color:var(--pink);box-shadow:0 20px 40px #0007}
+.service i{font-size:37px;font-style:normal}
+.service h3{font:25px Georgia;color:var(--gold);margin:18px 0 12px}
+.service p{color:#cbbbc9;line-height:1.8;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;perspective:1000px}
+.gallery-card{height:340px;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 15px 35px #0009;transform-style:preserve-3d;transition:.8s}
+.gallery-card img{width:100%;height:100%;object-fit:cover;transition:1s}
+.gallery-card:hover{transform:rotateY(-9deg) rotateX(5deg) translateY(-10px)}
+.gallery-card:hover img{transform:scale(1.13)}
+.gallery-card h3{position:absolute;bottom:0;padding:24px;width:100%;background:linear-gradient(transparent,#000d);font:25px Georgia}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;background:#1b101b}
+.about img{width:100%;height:420px;object-fit:cover;border-radius:20px;box-shadow:15px 15px 0 #d47ba044;transition:.5s}
+.about img:hover{transform:perspective(900px) rotateY(-8deg) scale(1.02)}
+.about h2{font:45px Georgia;margin:20px 0}
+.about p{color:#d2c4d0;line-height:2}
+.contact{text-align:center;background:radial-gradient(ellipse,#51233f,#100711 70%)}
+.contact p{line-height:2;color:#ddd;margin:15px}
+footer{text-align:center;padding:30px;background:#08050a;color:#aaa;font-size:13px}
+.float{position:fixed;right:18px;bottom:20px;background:#18c66b;color:white;text-decoration:none;padding:15px 22px;border-radius:40px;z-index:100;box-shadow:0 5px 25px #0008}
+.reveal{opacity:0;transform:translateX(70px);transition:1s}
+.reveal.show{opacity:1;transform:translateX(0)}
+.reveal.left-in{transform:translateX(-70px)}
+.reveal.left-in.show{transform:translateX(0)}
+@media(max-width:800px){
+header{padding:0 5%}nav{display:none}
+.hero{grid-template-columns:1fr;padding:60px 6%}
+.slider{height:420px}
+.slide{width:70%;height:310px}
+.services{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.about{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+.hero h1{font-size:49px}
+.slider{height:340px}
+.slide{width:72%;height:250px}
+.slide.left{transform:translateX(-65%) scale(.65) rotateY(25deg)}
+.slide.right{transform:translateX(65%) scale(.65) rotateY(-25deg)}
+.services,.gallery{grid-template-columns:1fr}
+.gallery-card{height:360px}
+.heading h2{font-size:35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SONA TIYA ✦</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#services">SERVICES</a>
+<a href="#gallery">GALLERY</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<div class="tag">✦ LUXURY BEAUTY EXPERIENCE ✦</div>
+<h1>Discover Your <span>Beautiful</span> Side</h1>
+<p>Welcome to Sona Tiya Makeover Parlour. Experience luxury beauty, elegant bridal makeup and professional makeover services.</p>
+<a class="btn" href="https://wa.me/917017171499?text=Hello%20Sona%20Tiya%2C%20I%20want%20to%20book%20an%20appointment">BOOK YOUR APPOINTMENT ↗</a>
+</div>
+
+<div class="slider" id="slider">
+<div class="slide center"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85"></div>
+<div class="slide right"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85"></div>
+<div class="slide hidden"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=85"></div>
+<div class="slide hidden"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85"></div>
+<div class="slide left"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=85"></div>
+<div class="slider-label">BEAUTY • ELEGANCE • STYLE</div>
+<div class="arrows">
+<button onclick="move(-1)">‹</button>
+<button onclick="move(1)">›</button>
+</div>
+</div>
+</div>
+
+<section id="services">
+<div class="heading"><small>WHAT WE OFFER</small><h2>Our <span>Services</span></h2></div>
+<div class="services">
+<div class="service reveal left-in"><i>💄</i><h3>Bridal Makeup</h3><p>Elegant bridal looks for your most special day.</p></div>
+<div class="service reveal"><i>✨</i><h3>Party Makeup</h3><p>Beautiful party looks for every celebration.</p></div>
+<div class="service reveal"><i>💇‍♀️</i><h3>Hair Styling</h3><p>Stylish hairstyles for every occasion.</p></div>
+<div class="service reveal left-in"><i>🌸</i><h3>Facial & Skincare</h3><p>Refreshing beauty and skincare experiences.</p></div>
+<div class="service reveal"><i>💅</i><h3>Beauty Care</h3><p>Professional grooming and beauty services.</p></div>
+<div class="service reveal"><i>👑</i><h3>Complete Makeover</h3><p>A complete elegant look for your special moments.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="heading"><small>OUR BEAUTY WORLD</small><h2>Photo <span>Gallery</span></h2></div>
+<div class="gallery">
+<div class="gallery-card reveal left-in"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85"><h3>Bridal Beauty</h3></div>
+<div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=85"><h3>Glamour Look</h3></div>
+<div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=85"><h3>Hair Styling</h3></div>
+<div class="gallery-card reveal left-in"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85"><h3>Beauty Studio</h3></div>
+<div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=800&q=85"><h3>Beauty Care</h3></div>
+<div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=85"><h3>Elegant Style</h3></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<img class="reveal left-in" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85">
+<div class="reveal">
+<div class="tag">ABOUT OUR PARLOUR</div>
+<h2>Beauty is an <span style="color:#ff80b5">Art</span></h2>
+<p>At Sona Tiya Makeover Parlour, we believe every woman deserves to feel beautiful and confident. We bring elegance, creativity and beauty together for your special moments.</p>
+<a class="btn" href="https://wa.me/917017171499">CONTACT US ↗</a>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="heading"><small>VISIT US</small><h2>Let's Make You <span>Beautiful</span></h2></div>
+<p>📍 New Jila Panchayat Gate, 2, Railway Road,<br>Shanti Nagar, Etah, Uttar Pradesh 207001</p>
+<p>☎ 070171 71499</p>
+<a class="btn" href="https://wa.me/917017171499?text=Hello%2C%20I%20want%20to%20book%20an%20appointment">WHATSAPP BOOKING ↗</a>
+<br><br>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=New+Jila+Panchayat+Gate+2+Railway+Road+Shanti+Nagar+Etah+UP+207001">GET DIRECTIONS ↗</a>
+</section>
+
+<footer>© 2026 Sona Tiya Makeover Parlour | All Rights Reserved</footer>
+<a class="float" href="https://wa.me/917017171499">☏ WhatsApp</a>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+function render(){
+slides.forEach((s,i)=>{
+let pos=(i-current+slides.length)%slides.length;
+s.className='slide '+(
+pos===0?'center':
+pos===1?'right':
+pos===slides.length-1?'left':'hidden'
+);
+});
+}
+function move(direction){
+current=(current+direction+slides.length)%slides.length;
+render();
+}
+let auto=setInterval(()=>move(1),4000);
+document.getElementById('slider').addEventListener('mouseenter',()=>clearInterval(auto));
+document.getElementById('slider').addEventListener('mouseleave',()=>auto=setInterval(()=>move(1),4000));
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
